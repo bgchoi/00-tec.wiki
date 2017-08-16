@@ -1,2 +1,3 @@
 - Spark
   -  [Spark 소개](https://github.com/bgchoi/00-tec/wiki/Spark-%EC%86%8C%EA%B0%9C)
+  -  [키/값 페어 작업하기](https://github.com/bgchoi/00-tec/wiki/KeyValue)
