@@ -1,6 +1,6 @@
 - Spark
-  -  [설치](https://github.com/bgchoi/00-tec/wiki/Install)
-  -  [Spark 소개](https://github.com/bgchoi/00-tec/wiki/Spark-%EC%86%8C%EA%B0%9C)
-    - [Spark 개념]()
-  -  [RDD프로그래밍](https://github.com/bgchoi/00-tec/wiki/RDD-Programming)
-  -  [키/값 페어 작업하기](https://github.com/bgchoi/00-tec/wiki/KeyValue)
+  -  [1. 설치](https://github.com/bgchoi/00-tec/wiki/Install)
+  -  [2. Spark 소개](https://github.com/bgchoi/00-tec/wiki/Spark-%EC%86%8C%EA%B0%9C)
+     - [Spark 맛보기](https://github.com/bgchoi/00-tec/wiki/%EA%B0%9C%EB%85%90%EC%86%8C%EA%B0%9C)
+  -  [3. RDD프로그래밍](https://github.com/bgchoi/00-tec/wiki/RDD-Programming)
+  -  [4. 키/값 페어 작업하기](https://github.com/bgchoi/00-tec/wiki/KeyValue)
