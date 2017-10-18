@@ -31,6 +31,10 @@
 		]
 }
 > rs.initiate(config);
+```
+
+4.리플리카셋 구성정보 확인
+```
 group1:SECONDARY> rs.config()
 {
         "_id" : "group1",
@@ -95,7 +99,8 @@ group1:SECONDARY> rs.config()
 }
 group1:SECONDARY>
 ```
-4. 리플리카셋 확인(각 서버에서 확인)
+
+5. 리플리카셋 설정 여부 확인
 ```
 group1:SECONDARY> rs.status()
 {
@@ -188,4 +193,64 @@ group1:SECONDARY> rs.status()
 }
 group1:SECONDARY>
 
+```
+
+6. 데이터 저장
+```
+group1:PRIMARY>for (var i = 1; i <= 10; i++) {
+...    db.test.insert( { x : i } )
+... }
+```
+
+7. 데이터 조회
+```
+// SECONDARY에서 
+group1:SECONDARY> db.test.find()
+{ "_id" : ObjectId("59e6f8277abc46052b9b38f3"), "x" : 1 }
+{ "_id" : ObjectId("59e6f8277abc46052b9b38f4"), "x" : 2 }
+{ "_id" : ObjectId("59e6f8277abc46052b9b38f8"), "x" : 6 }
+{ "_id" : ObjectId("59e6f8277abc46052b9b38fb"), "x" : 9 }
+{ "_id" : ObjectId("59e6f8277abc46052b9b38fc"), "x" : 10 }
+{ "_id" : ObjectId("59e6f8277abc46052b9b38fa"), "x" : 8 }
+{ "_id" : ObjectId("59e6f8277abc46052b9b38f5"), "x" : 3 }
+{ "_id" : ObjectId("59e6f8277abc46052b9b38f6"), "x" : 4 }
+{ "_id" : ObjectId("59e6f8277abc46052b9b38f9"), "x" : 7 }
+{ "_id" : ObjectId("59e6f8277abc46052b9b38f7"), "x" : 5 }
+{ "_id" : ObjectId("59e6f8517abc46052b9b38fe"), "x" : 11 }
+{ "_id" : ObjectId("59e6f8517abc46052b9b3902"), "x" : 15 }
+{ "_id" : ObjectId("59e6f8517abc46052b9b38fd"), "x" : 10 }
+{ "_id" : ObjectId("59e6f8517abc46052b9b3901"), "x" : 14 }
+{ "_id" : ObjectId("59e6f8517abc46052b9b3900"), "x" : 13 }
+{ "_id" : ObjectId("59e6f8517abc46052b9b38ff"), "x" : 12 }
+{ "_id" : ObjectId("59e6f925281fda23d215f8b0"), "x" : 1 }
+{ "_id" : ObjectId("59e6f925281fda23d215f8b1"), "x" : 2 }
+{ "_id" : ObjectId("59e6f925281fda23d215f8b2"), "x" : 3 }
+{ "_id" : ObjectId("59e6f925281fda23d215f8b6"), "x" : 7 }
+Type "it" for more
+group1:SECONDARY>
+
+// PRIMARY에서 
+group1:PRIMARY> db.test.find()
+{ "_id" : ObjectId("59e6f8277abc46052b9b38f3"), "x" : 1 }
+{ "_id" : ObjectId("59e6f8277abc46052b9b38f4"), "x" : 2 }
+{ "_id" : ObjectId("59e6f8277abc46052b9b38f5"), "x" : 3 }
+{ "_id" : ObjectId("59e6f8277abc46052b9b38f6"), "x" : 4 }
+{ "_id" : ObjectId("59e6f8277abc46052b9b38f8"), "x" : 6 }
+{ "_id" : ObjectId("59e6f8277abc46052b9b38f7"), "x" : 5 }
+{ "_id" : ObjectId("59e6f8277abc46052b9b38f9"), "x" : 7 }
+{ "_id" : ObjectId("59e6f8277abc46052b9b38fb"), "x" : 9 }
+{ "_id" : ObjectId("59e6f8277abc46052b9b38fa"), "x" : 8 }
+{ "_id" : ObjectId("59e6f8277abc46052b9b38fc"), "x" : 10 }
+{ "_id" : ObjectId("59e6f8517abc46052b9b38fd"), "x" : 10 }
+{ "_id" : ObjectId("59e6f8517abc46052b9b38fe"), "x" : 11 }
+{ "_id" : ObjectId("59e6f8517abc46052b9b38ff"), "x" : 12 }
+{ "_id" : ObjectId("59e6f8517abc46052b9b3902"), "x" : 15 }
+{ "_id" : ObjectId("59e6f8517abc46052b9b3900"), "x" : 13 }
+{ "_id" : ObjectId("59e6f8517abc46052b9b3901"), "x" : 14 }
+{ "_id" : ObjectId("59e6f925281fda23d215f8b0"), "x" : 1 }
+{ "_id" : ObjectId("59e6f925281fda23d215f8b1"), "x" : 2 }
+{ "_id" : ObjectId("59e6f925281fda23d215f8b2"), "x" : 3 }
+{ "_id" : ObjectId("59e6f925281fda23d215f8b3"), "x" : 4 }
+Type "it" for more
+group1:PRIMARY>
 ```
