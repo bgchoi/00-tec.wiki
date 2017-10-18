@@ -31,4 +31,161 @@
 		]
 }
 > rs.initiate(config);
+group1:SECONDARY> rs.config()
+{
+        "_id" : "group1",
+        "version" : 1,
+        "protocolVersion" : NumberLong(1),
+        "members" : [
+                {
+                        "_id" : 0,
+                        "host" : "localhost:40001",
+                        "arbiterOnly" : false,
+                        "buildIndexes" : true,
+                        "hidden" : false,
+                        "priority" : 1,
+                        "tags" : {
+
+                        },
+                        "slaveDelay" : NumberLong(0),
+                        "votes" : 1
+                },
+                {
+                        "_id" : 1,
+                        "host" : "localhost:40002",
+                        "arbiterOnly" : false,
+                        "buildIndexes" : true,
+                        "hidden" : false,
+                        "priority" : 1,
+                        "tags" : {
+
+                        },
+                        "slaveDelay" : NumberLong(0),
+                        "votes" : 1
+                },
+                {
+                        "_id" : 2,
+                        "host" : "localhost:40003",
+                        "arbiterOnly" : false,
+                        "buildIndexes" : true,
+                        "hidden" : false,
+                        "priority" : 1,
+                        "tags" : {
+
+                        },
+                        "slaveDelay" : NumberLong(0),
+                        "votes" : 1
+                }
+        ],
+        "settings" : {
+                "chainingAllowed" : true,
+                "heartbeatIntervalMillis" : 2000,
+                "heartbeatTimeoutSecs" : 10,
+                "electionTimeoutMillis" : 10000,
+                "catchUpTimeoutMillis" : 60000,
+                "getLastErrorModes" : {
+
+                },
+                "getLastErrorDefaults" : {
+                        "w" : 1,
+                        "wtimeout" : 0
+                },
+                "replicaSetId" : ObjectId("59e6f643369a21ffd6084473")
+        }
+}
+group1:SECONDARY>
+```
+4. 리플리카셋 확인(각 서버에서 확인)
+```
+group1:SECONDARY> rs.status()
+{
+        "set" : "group1",
+        "date" : ISODate("2017-10-18T07:04:22.583Z"),
+        "myState" : 2,
+        "term" : NumberLong(2),
+        "syncingTo" : "localhost:40002",
+        "heartbeatIntervalMillis" : NumberLong(2000),
+        "optimes" : {
+                "lastCommittedOpTime" : {
+                        "ts" : Timestamp(1508310252, 1),
+                        "t" : NumberLong(2)
+                },
+                "appliedOpTime" : {
+                        "ts" : Timestamp(1508310252, 1),
+                        "t" : NumberLong(2)
+                },
+                "durableOpTime" : {
+                        "ts" : Timestamp(1508310252, 1),
+                        "t" : NumberLong(2)
+                }
+        },
+        "members" : [
+                {
+                        "_id" : 0,
+                        "name" : "localhost:40001",
+                        "health" : 1,
+                        "state" : 2,
+                        "stateStr" : "SECONDARY",
+                        "uptime" : 960,
+                        "optime" : {
+                                "ts" : Timestamp(1508310252, 1),
+                                "t" : NumberLong(2)
+                        },
+                        "optimeDurable" : {
+                                "ts" : Timestamp(1508310252, 1),
+                                "t" : NumberLong(2)
+                        },
+                        "optimeDate" : ISODate("2017-10-18T07:04:12Z"),
+                        "optimeDurableDate" : ISODate("2017-10-18T07:04:12Z"),
+                        "lastHeartbeat" : ISODate("2017-10-18T07:04:22.070Z"),
+                        "lastHeartbeatRecv" : ISODate("2017-10-18T07:04:20.984Z"),
+                        "pingMs" : NumberLong(0),
+                        "syncingTo" : "localhost:40003",
+                        "configVersion" : 1
+                },
+                {
+                        "_id" : 1,
+                        "name" : "localhost:40002",
+                        "health" : 1,
+                        "state" : 1,
+                        "stateStr" : "PRIMARY",
+                        "uptime" : 1168,
+                        "optime" : {
+                                "ts" : Timestamp(1508310252, 1),
+                                "t" : NumberLong(2)
+                        },
+                        "optimeDurable" : {
+                                "ts" : Timestamp(1508310252, 1),
+                                "t" : NumberLong(2)
+                        },
+                        "optimeDate" : ISODate("2017-10-18T07:04:12Z"),
+                        "optimeDurableDate" : ISODate("2017-10-18T07:04:12Z"),
+                        "lastHeartbeat" : ISODate("2017-10-18T07:04:21.955Z"),
+                        "lastHeartbeatRecv" : ISODate("2017-10-18T07:04:22.516Z"),
+                        "pingMs" : NumberLong(0),
+                        "electionTime" : Timestamp(1508309206, 1),
+                        "electionDate" : ISODate("2017-10-18T06:46:46Z"),
+                        "configVersion" : 1
+                },
+                {
+                        "_id" : 2,
+                        "name" : "localhost:40003",
+                        "health" : 1,
+                        "state" : 2,
+                        "stateStr" : "SECONDARY",
+                        "uptime" : 1171,
+                        "optime" : {
+                                "ts" : Timestamp(1508310252, 1),
+                                "t" : NumberLong(2)
+                        },
+                        "optimeDate" : ISODate("2017-10-18T07:04:12Z"),
+                        "syncingTo" : "localhost:40002",
+                        "configVersion" : 1,
+                        "self" : true
+                }
+        ],
+        "ok" : 1
+}
+group1:SECONDARY>
+
 ```
