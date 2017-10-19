@@ -283,3 +283,47 @@ group1:PRIMARY>
 ```
 
 > rs.slaveOk() 명령어를 수행하지 않은 경우 수행함. 
+
+
+#1. 마스터 서버 확인 방법 
+```
+group1:PRIMARY> db.runCommand("ismaster")
+{
+        "hosts" : [
+                "localhost:40001",
+                "localhost:40002",
+                "localhost:40003"
+        ],
+        "setName" : "group1",
+        "setVersion" : 1,
+        "ismaster" : true,
+        "secondary" : false,
+        "primary" : "localhost:40001",
+        "me" : "localhost:40001",
+        "electionId" : ObjectId("7fffffff0000000000000007"),
+        "lastWrite" : {
+                "opTime" : {
+                        "ts" : Timestamp(1508376581, 1),
+                        "t" : NumberLong(7)
+                },
+                "lastWriteDate" : ISODate("2017-10-19T01:29:41Z")
+        },
+        "maxBsonObjectSize" : 16777216,
+        "maxMessageSizeBytes" : 48000000,
+        "maxWriteBatchSize" : 1000,
+        "localTime" : ISODate("2017-10-19T01:29:48.595Z"),
+        "maxWireVersion" : 5,
+        "minWireVersion" : 0,
+        "readOnly" : false,
+        "ok" : 1
+}
+group1:PRIMARY>
+```
+
+#2. 마스터 서버 확인 방법 
+```
+group1:PRIMARY> rs.status().members.find(r=>r.state===1).name
+localhost:40001
+group1:PRIMARY>
+```
+
