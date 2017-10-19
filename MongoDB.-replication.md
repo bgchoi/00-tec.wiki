@@ -285,6 +285,8 @@ group1:PRIMARY>
 > rs.slaveOk() 명령어를 수행하지 않은 경우 수행함. 
 
 
+<hr/>
+
 #1. 마스터 서버 확인 방법 
 ```
 group1:PRIMARY> db.runCommand("ismaster")
