@@ -20,13 +20,13 @@
 1. 서버 3대 구성 
 ```
 <1번 서버>
-"C:\Program Files\MongoDB\Server\3.4\bin\mongod" --replSet group1 --port 40001 --logpath "C:\UMC\log\data1.log" --dbpath "C:\UMC\mongo-data1" --master 
+"C:\Program Files\MongoDB\Server\3.4\bin\mongod" --replSet group1 --port 40001 --logpath "C:\UMC\log\data1.log" --dbpath "C:\UMC\mongo-data1" 
 
 <2번 서버>
-"C:\Program Files\MongoDB\Server\3.4\bin\mongod" --replSet group1 --port 40002 --logpath "C:\UMC\log\data2.log" --dbpath "C:\UMC\mongo-data2" --slave --source localhost:40001
+"C:\Program Files\MongoDB\Server\3.4\bin\mongod" --replSet group1 --port 40002 --logpath "C:\UMC\log\data2.log" --dbpath "C:\UMC\mongo-data2" 
 
 <3번서버>
-"C:\Program Files\MongoDB\Server\3.4\bin\mongod" --replSet group1 --port 40003 --logpath "C:\UMC\log\data3.log" --dbpath "C:\UMC\mongo-data3" --slave --source localhost:40001
+"C:\Program Files\MongoDB\Server\3.4\bin\mongod" --replSet group1 --port 40003 --logpath "C:\UMC\log\data3.log" --dbpath "C:\UMC\mongo-data3" 
 ```
 > --replSet : ```group1```은 리플리카 이름이 됨 <br/>
 > -- port   : 포트 정보 <br/>
