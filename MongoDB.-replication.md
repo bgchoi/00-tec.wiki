@@ -329,3 +329,20 @@ localhost:40001
 group1:PRIMARY>
 ```
 
+#3. 클라이언트에서 replica에 접속하는법 
+```
+var mongoose = require('mongoose');
+
+var db = mongoose.connection;
+db.on('error', console.error);
+db.once('open', function(){
+    // CONNECTED TO MONGODB SERVER
+    console.log("Connected to mongod server");
+});
+
+mongoose.connect('mongodb://localhost:40003,localhost:40001,localhost:40002/{dbname}?replicaSet={replicaname}');
+// mongoose.connect('mongodb://localhost:40003,localhost:40001,localhost:40002/mongodb_tutorial3?replicaSet=group1');
+```
+> dbname : DB명 <br/>
+> replicaname: 리플리카 이름 </br> 
+> 3대중 서버가 내려가면 자동으로 MASTER가 선출되는데 클라이언트에서는 자동으로 마스터에게 쿼리를 전송하여 저장한다.
