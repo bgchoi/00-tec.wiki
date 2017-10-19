@@ -1,4 +1,4 @@
-## Mongo DB 이중화 
+##  Mongo DB 이중화 
 
 정의 
 
@@ -6,21 +6,37 @@
 
 마스터 슬레이브 구조로 마스터에는 쓰기/읽기를 할수 있고 슬레이브는 쓰기만 할 수 있음.
 
+<br/>
+<br/>
 
-1. 순서
- - 서버3대 구성 
- - 리플리카셋 초기화 
- - 리플리카셋 확인
- - 서버를 한대씩 재기동하여 데이터 동기화및 마스터가 어떻게 변경되는지 확인
-
-2. 서버 3대 구성 
+작업 순서
 ```
-"C:\Program Files\MongoDB\Server\3.4\bin\mongod" --replSet group1 --port 40001 --logpath "C:\UMC\log\data1.log" --dbpath "C:\UMC\mongo-data1"
-"C:\Program Files\MongoDB\Server\3.4\bin\mongod" --replSet group1 --port 40002 --logpath "C:\UMC\log\data2.log" --dbpath "C:\UMC\mongo-data2"
-"C:\Program Files\MongoDB\Server\3.4\bin\mongod" --replSet group1 --port 40003 --logpath "C:\UMC\log\data3.log" --dbpath "C:\UMC\mongo-data3"
+ 1. 서버3대 구성 (별도 또는 동일 장비에 구성)
+ 2. 리플리카셋 초기화 (3대를 묶는 설정)
+ 3. 리플리카셋 확인 (묶인 정보 확인)
+ 4. 이중화 테스트
 ```
 
-3. 리플리카셋 초기화 
+1. 서버 3대 구성 
+```
+<1번 서버>
+"C:\Program Files\MongoDB\Server\3.4\bin\mongod" --replSet group1 --port 40001 --logpath "C:\UMC\log\data1.log" --dbpath "C:\UMC\mongo-data1" --master 
+
+<2번 서버>
+"C:\Program Files\MongoDB\Server\3.4\bin\mongod" --replSet group1 --port 40002 --logpath "C:\UMC\log\data2.log" --dbpath "C:\UMC\mongo-data2" --slave --source localhost:40001
+
+<3번서버>
+"C:\Program Files\MongoDB\Server\3.4\bin\mongod" --replSet group1 --port 40003 --logpath "C:\UMC\log\data3.log" --dbpath "C:\UMC\mongo-data3" --slave --source localhost:40001
+```
+> --replSet : ```group1```은 리플리카 이름이 됨 <br/>
+> -- port   : 포트 정보 <br/>
+> --dbpath  : db 데이터 경로  <br/>
+> --logpath : 로그 경로  <br/>
+
+<br/>
+<br/>
+
+2. 리플리카셋 초기화 
 ```
 > config = {  
 	_id: 'group1', 
@@ -32,8 +48,12 @@
 }
 > rs.initiate(config);
 ```
+> 이 명령어를 수행하면 리플리케이션 서버3대에 각각 정보가 설정됨.
 
-4.리플리카셋 구성정보 확인
+<br/>
+<br/>
+
+3.각 서버에서 리플리카셋 구성정보 확인
 ```
 group1:SECONDARY> rs.config()
 {
@@ -99,8 +119,10 @@ group1:SECONDARY> rs.config()
 }
 group1:SECONDARY>
 ```
+<br/> 
+<br/>
 
-5. 리플리카셋 설정 여부 확인
+4. 리플리카셋 설정 여부 확인
 ```
 group1:SECONDARY> rs.status()
 {
@@ -194,15 +216,20 @@ group1:SECONDARY> rs.status()
 group1:SECONDARY>
 
 ```
+<br/> 
+<br/>
 
-6. 데이터 저장
+5. 테스트 (데이터 저장)
 ```
 group1:PRIMARY>for (var i = 1; i <= 10; i++) {
 ...    db.test.insert( { x : i } )
 ... }
 ```
+> 저장은 PRIMARY에서만 저장됨.
 
-7. 데이터 조회
+<br/> <br/>
+
+7. 각서버에서 데이터 조회되는지 확인함. 
 ```
 // SECONDARY에서 
 group1:SECONDARY> db.test.find()
@@ -254,3 +281,5 @@ group1:PRIMARY> db.test.find()
 Type "it" for more
 group1:PRIMARY>
 ```
+
+> rs.slaveOk() 명령어를 수행하지 않은 경우 수행함. 
