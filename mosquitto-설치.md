@@ -49,3 +49,9 @@ LD_LIBRARY_PATH=$MOSQUITTO_HOME/lib
 # producer 실행 
 ]$ mosquitto-install]$ mosquitto_sub -h localhost -t hello/world
 ```
+
+7.  방화벽 오픈
+```
+]$ iptables -I INPUT -m tcp -p tcp --dport 1883 -j ACCEPT
+
+```
