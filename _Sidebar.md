@@ -14,3 +14,4 @@
 
 - mosquitto 
    - [1. 설치](https://github.com/bgchoi/00-tec/wiki/mosquitto-%EC%84%A4%EC%B9%98)
+   - [2. 구성](https://github.com/bgchoi/00-tec/wiki/mosquitto-%ED%8C%A8%EC%8A%A4%EC%9B%8C%EB%93%9C-%EC%84%A4%EC%A0%95)
