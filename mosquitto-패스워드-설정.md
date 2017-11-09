@@ -36,5 +36,7 @@ allow_anonymous false
 
 6. 구성파일 정보 재로딩 
 ```
-]$ kill -HUP {PID}
+]$ kill -HUP {PID} # 구성파일 정보 재로딩 
+]$ kill -USR1 {PID} # database disk에 적제
+]$ kill -USR2 {PID} # 현재 구독 트리를 출력 
 ```
