@@ -44,10 +44,10 @@ LD_LIBRARY_PATH=$MOSQUITTO_HOME/lib
 ]$ mosquitto  -c /home/bkchoi/software/mosquitto-install/etc/mosquitto/mosquitto.conf
 
 # publisher 실행 
-]$ mosquitto_pub -h "localhost" -t hello/world -m "HELLOOOO Woorld"
+]$ mosquitto_pub -h "localhost" -t siSampleTopic/200 -m "Hello world" -u admin -P admin1234
 
 # producer 실행 
-]$ mosquitto-install]$ mosquitto_sub -h localhost -t hello/world
+]$ mosquitto-install]$ mosquitto_sub -h localhost -t siSampleTopic/# -u admin -P admin1234
 ```
 
 7.  방화벽 오픈
