@@ -5,7 +5,7 @@
 ]$ vi p2.txt
 
 bong:bong1234
-admin:admin
+admin:admin1234
 
 ```
 
